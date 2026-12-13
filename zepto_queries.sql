@@ -73,7 +73,7 @@ UPDATE zepto
 SET mrp = mrp/100.0,
 discountedSellingPrice = discountedSellingPrice/100.0;
 
-SELECT mrp, discountedSellingPrice FROM zepto
+SELECT mrp, discountedSellingPrice FROM zepto;
 
 -- Q1. Find the top 10 best-value products based on the discount percentage.
 SELECT DISTINCT name, mrp, discountPercent
