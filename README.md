@@ -93,4 +93,48 @@ This project was completed for personal learning and portfolio purposes and focu
 ## Author
 Developed as an individual data analysis project using PostgreSQL.
 
+---
+
+
+## SQL Analysis Results
+
+### Data Exploration
+
+#### Dataset Preview
+![Dataset Preview](screenshots/01_dataset_preview.png.png)
+
+#### Total Records
+![Total Records](screenshots/02_total_records.png.png)
+
+#### Product Categories
+![Product Categories](screenshots/03_product_categories.png.png)
+
+#### Stock Availability
+![Stock Availability](screenshots/04_stock_availability.png)
+
+### Business Analysis
+
+#### Q1. Top 10 Products by Discount Percentage
+![Top Discounts](screenshots/05_top_discounts.png)
+
+#### Q2. High MRP Products Out of Stock
+![Out of Stock](screenshots/06_high_mrp_out_of_stock.png)
+
+#### Q3. Potential Inventory Revenue by Category
+![Category Revenue](screenshots/07_category_revenue.png)
+
+#### Q4. High MRP and Low Discount Products
+![Price Analysis](screenshots/08_high_price_low_discount.png)
+
+#### Q5. Top 5 Categories by Average Discount
+![Average Discount](screenshots/09_average_discount.png)
+
+#### Q6. Price per Gram Analysis
+![Price per Gram](screenshots/10_price_per_gram.png)
+
+#### Q7. Product Weight Classification
+![Weight Classification](screenshots/11_weight_categories.png)
+
+#### Q8. Total Inventory Weight per Category
+![Inventory Weight](screenshots/12_inventory_weight.png)
 
