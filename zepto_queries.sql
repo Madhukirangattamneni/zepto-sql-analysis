@@ -1,6 +1,6 @@
-drop table if exists zepto;
+--drop table if exists zepto;
 
-create table zepto(
+create table if not exists zepto(
 sku_id SERIAL PRIMARY KEY,
 category VARCHAR(120),
 name VARCHAR(150) NOT NULL,
