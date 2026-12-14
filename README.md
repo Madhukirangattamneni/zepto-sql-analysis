@@ -8,29 +8,29 @@ The analysis focuses on understanding product pricing, discounts, stock availabi
 ---
 
 ## Dataset Description
-The dataset represents product inventory data scraped from Zepto’s platform and sourced from Kaggle. Each record corresponds to a unique Stock Keeping Unit (SKU). Duplicate product names exist because the same product can appear in multiple package sizes, weights, pricing, or discount variations, which reflects real-world e-commerce catalog behavior.
+The dataset represents product inventory data scraped from Zepto’s platform and sourced from Kaggle. Each record is assigned a unique SKU identifier in PostgreSQL. Duplicate product names may exist due to variations in package sizes, weights, pricing, discounts, or repeated listings.
 
 **Dataset Source:**  
 https://www.kaggle.com/datasets/palvinder2006/zepto-inventory-dataset
 
 ### Columns
-- **sku_id**: Unique identifier for each SKU  
-- **name**: Product name  
-- **category**: Product category  
-- **mrp**: Maximum Retail Price (converted from paise to INR)  
-- **discountPercent**: Discount applied on MRP  
-- **discountedSellingPrice**: Final selling price after discount (INR)  
-- **availableQuantity**: Units available in inventory  
-- **weightInGms**: Product weight in grams  
-- **outOfStock**: Boolean flag indicating stock availability  
-- **quantity**: Units per package  
+- **sku_id**: Unique identifier assigned to each inventory record
+- **name**: Product name
+- **category**: Product category
+- **mrp**: Maximum Retail Price (converted from paise to INR)
+- **discountPercent**: Discount applied on MRP
+- **discountedSellingPrice**: Final selling price after discount (INR)
+- **availableQuantity**: Units available in inventory
+- **weightInGms**: Product weight in grams
+- **outOfStock**: Boolean flag indicating stock availability
+- **quantity**: Units per package
 
 ---
 
 ## Tools Used
-- PostgreSQL  
-- pgAdmin 4  
-- SQL  
+- PostgreSQL
+- pgAdmin 4
+- SQL
 
 ---
 
@@ -44,57 +44,79 @@ The dataset was imported using pgAdmin’s CSV import functionality. Encoding is
 
 ### 3. Data Exploration
 Initial exploration was performed to:
-- Count the total number of records  
-- Review sample data  
-- Identify null values  
-- Analyze distinct product categories  
-- Compare in-stock and out-of-stock products  
-- Detect duplicate product names across multiple SKUs  
+- Count the total number of records
+- Review sample data
+- Identify null values
+- Analyze distinct product categories
+- Compare in-stock and out-of-stock products
+- Detect duplicate product names across multiple inventory records
 
 ### 4. Data Cleaning
-Data quality issues were addressed by:
-- Removing records with invalid pricing (MRP equal to zero)  
-- Converting pricing fields from paise to rupees for consistency  
+Data cleaning queries were prepared to:
+- Identify records with invalid pricing (MRP equal to zero)
+- Remove records with zero MRP
+- Convert pricing fields from paise to rupees for consistency
+- Verify pricing values after currency conversion
 
 ### 5. Business Analysis
 SQL queries were written to answer business-focused questions, including:
-- Identifying top products based on discount percentage  
-- Finding high-MRP products that are out of stock  
-- Estimating potential revenue by product category  
-- Filtering high-priced products with low discounts  
-- Ranking categories by average discount percentage  
-- Calculating price per gram to assess value for money  
-- Grouping products based on weight categories  
-- Computing total inventory weight by category  
+- Identifying top products based on discount percentage
+- Finding high-MRP products that are out of stock
+- Estimating inventory selling value by product category
+- Filtering high-priced products with low discounts
+- Ranking categories by average discount percentage
+- Calculating price per gram to assess value for money
+- Grouping products based on weight categories
+- Computing total inventory weight by category
+
+### 6. Key Performance Indicator (KPI) Analysis
+Additional SQL queries were implemented to:
+- Calculate total inventory records and product categories
+- Identify the total number of out-of-stock records
+- Calculate the out-of-stock percentage
+- Estimate the available inventory selling value
+- Verify product pricing values in INR
 
 ---
 
 ## Repository Structure
-zepto-sql-analysis/
-│
-├── README.md
-└── zepto_queries.sql
+
+    zepto-sql-analysis/
+    │
+    ├── README.md
+    ├── zepto_queries.sql
+    └── screenshots/
 
 ---
 
 ## How to Run
-1. Create a PostgreSQL database  
-2. Open pgAdmin and connect to the database  
-3. Load the `zepto_queries.sql` file in the Query Tool  
-4. Execute the queries to reproduce the analysis  
+1. Create a PostgreSQL database.
+2. Open pgAdmin and connect to the database.
+3. Create the inventory table using the provided SQL script.
+4. Download the dataset from the Kaggle source.
+5. Import the CSV dataset into the PostgreSQL table.
+6. Execute the data exploration and cleaning queries.
+7. Execute the business analysis and KPI queries to reproduce the results.
+
+**Note:** Execute the currency conversion UPDATE only once after importing fresh data containing prices in paise. Repeated execution will incorrectly reduce the pricing values.
 
 ---
 
 ## Notes
 This project was completed for personal learning and portfolio purposes and focuses on applying SQL to realistic business problems using retail inventory data.
 
+The estimated inventory selling value represents the discounted selling price multiplied by the available quantity. It does not represent actual sales revenue.
+
+Repeated product listings may affect inventory estimates and should be investigated before making business decisions.
+
 ---
 
 ## Author
-Developed as an individual data analysis project using PostgreSQL.
+Gattamneni Madhu Kiran
+
+Developed as a personal data analysis portfolio project using PostgreSQL.
 
 ---
-
 
 ## SQL Analysis Results
 
@@ -120,8 +142,8 @@ Developed as an individual data analysis project using PostgreSQL.
 #### Q2. High MRP Products Out of Stock
 ![Out of Stock](screenshots/06_high_mrp_out_of_stock.png)
 
-#### Q3. Potential Inventory Revenue by Category
-![Category Revenue](screenshots/07_category_revenue.png)
+#### Q3. Estimated Inventory Selling Value by Category
+![Category Inventory Value](screenshots/07_category_revenue.png)
 
 #### Q4. High MRP and Low Discount Products
 ![Price Analysis](screenshots/08_high_price_low_discount.png)
@@ -138,3 +160,37 @@ Developed as an individual data analysis project using PostgreSQL.
 #### Q8. Total Inventory Weight per Category
 ![Inventory Weight](screenshots/12_inventory_weight.png)
 
+### Key Performance Indicator (KPI) Analysis
+
+#### Q9. Total SKU Records and Product Categories
+![Total SKUs and Categories](screenshots/13_total_skus_categories.png)
+
+#### Q10. Total Out-of-Stock Records
+![Out-of-Stock Count](screenshots/14_out_of_stock_count.png)
+
+#### Q11. Out-of-Stock Percentage
+![Out-of-Stock Percentage](screenshots/15_out_of_stock_percentage.png)
+
+#### Q12. Estimated Available Inventory Selling Value
+![Inventory Value](screenshots/16_inventory_value.png)
+
+#### Q13. Price Unit Verification
+![Price Verification](screenshots/17_price_verification.png)
+
+---
+
+## Key Findings
+
+| Key Performance Indicator | Result |
+|---|---:|
+| Total Inventory Records | 3,732 |
+| Product Categories | 14 |
+| Out-of-Stock Records | 453 |
+| Out-of-Stock Percentage | 12.14% |
+| Estimated Available Inventory Selling Value | INR 22,43,080.60 |
+
+The analysis identified 453 out-of-stock records, representing 12.14% of the analyzed inventory records. The estimated available inventory selling value was approximately INR 22.43 lakh.
+
+These findings provide insights into inventory availability, product pricing, discount patterns, and potential stock replenishment opportunities.
+
+---
