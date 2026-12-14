@@ -129,3 +129,44 @@ SUM(weightInGms * availableQuantity) AS total_weight
 FROM zepto
 GROUP BY category
 ORDER BY total_weight;
+
+-- KEY PERFORMANCE INDICATOR (KPI) ANALYSIS
+
+-- Q9. Total SKU Records and Product Categories
+
+SELECT COUNT(DISTINCT sku_id) AS total_skus,
+       COUNT(DISTINCT category) AS total_categories
+FROM zepto;
+
+
+-- Q10. Total Out-of-Stock Records
+
+SELECT COUNT(*) AS out_of_stock_skus
+FROM zepto
+WHERE outOfStock = TRUE;
+
+
+-- Q11. Out-of-Stock Percentage
+
+SELECT ROUND(
+    100.0 * COUNT(*) FILTER (WHERE outOfStock = TRUE)
+    / NULLIF(COUNT(*), 0), 2
+) AS out_of_stock_percentage
+FROM zepto;
+
+
+-- Q12. Estimated Available Inventory Selling Value
+
+SELECT ROUND(
+    SUM(discountedSellingPrice * availableQuantity), 2
+) AS estimated_inventory_value_inr
+FROM zepto
+WHERE outOfStock = FALSE;
+
+
+-- Q13. Price Unit Verification
+
+SELECT name, mrp, discountedSellingPrice
+FROM zepto
+ORDER BY mrp DESC
+LIMIT 10;
